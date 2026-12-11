@@ -1,0 +1,3 @@
+# One event per deployment, content in one folder
+
+Each deployment serves exactly one event. Everything specific to that event lives in `src/content/`: copy, agenda, theme colors, logo and the guest list seed. This repo ships a fictional demo event. A real event, such as a company party, runs the same code from its own repo with its own `src/content/` folder. We chose this over a multi-tenant platform with accounts and event creation because the first real event had a six-day deadline and needs nothing more. Keep event-specific text and assets out of `src/app/` and `src/lib/` so a content swap never touches code.
