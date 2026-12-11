@@ -1,0 +1,20 @@
+# ! Allowlist: only the paths below reach the build context, so .env files and local tool output can't invalidate a layer or end up in the image.
+# * Add a line here for every new COPY source in the Dockerfile.
+*
+
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!prisma.config.ts
+!tsconfig.json
+!next.config.ts
+!postcss.config.mjs
+!prisma
+!public
+!src
+
+# * Generated in the image by prisma generate.
+src/lib/generated
+# * Unit tests aren't part of the build, so a test edit shouldn't rebuild the app.
+src/**/*.test.ts
+**/.DS_Store
